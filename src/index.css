@@ -5,5 +5,125 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  /* Brand palette + shadcn tokens go here (see retees-prod/src/index.css) */
+  --font-display: "Big Shoulders Display", "Arial Narrow", sans-serif;
+  --font-sans: "Public Sans", system-ui, sans-serif;
+
+  /* Pinellas Concrete Removal palette */
+  --color-concrete: #d5d4cf;
+  --color-slab: #e9e8e4;
+  --color-asphalt: #1e2225;
+  --color-rebar: #5f6468;
+  --color-mark: #ff5a14; /* marking paint: cut lines and the call button only */
+  --color-mark-ink: #c23d00; /* AA-contrast orange for text on light backgrounds */
+
+  /* shadcn tokens mapped to the palette */
+  --background: #d5d4cf;
+  --foreground: #1e2225;
+  --primary: #1e2225;
+  --primary-foreground: #e9e8e4;
+  --muted: #e9e8e4;
+  --muted-foreground: #5f6468;
+  --border: rgba(30, 34, 37, 0.22);
+  --input: rgba(30, 34, 37, 0.35);
+  --ring: #ff5a14;
+  --radius: 0.25rem;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
 }
+
+@layer base {
+  * { @apply border-border; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: 0.005em;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-mark);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+}
+
+/* Control joint: the saw-cut groove between concrete slabs, used as the section divider. */
+.joint {
+  height: 6px;
+  background: linear-gradient(
+    to bottom,
+    rgba(30, 34, 37, 0.28) 0 2px,
+    rgba(255, 255, 255, 0.55) 2px 3px,
+    transparent 3px
+  );
+}
+
+/* The one motion moment: a slab covering the hero photo cracks and breaks away. */
+.breakout {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  animation: gone 0s linear 2.4s forwards;
+}
+.crack {
+  fill: none;
+  stroke: #1e2225;
+  stroke-width: 0.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation:
+    crack 0.35s ease-out forwards,
+    gone 0s linear 1s forwards;
+}
+/* cracks spread outward from the impact point */
+.crack:nth-of-type(n + 3) { animation-delay: 0.15s, 1s; }
+.crack:nth-of-type(n + 5) { animation-delay: 0.32s, 1s; }
+.crack:nth-of-type(n + 7) { animation-delay: 0.48s, 1s; }
+.slab-piece {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: fall 0.8s cubic-bezier(0.5, 0, 0.85, 0.35) forwards;
+  animation-delay: calc(1s + var(--order) * 0.08s);
+}
+@keyframes crack { to { stroke-dashoffset: 0; } }
+@keyframes fall {
+  to { transform: translate(calc(var(--dx) * 1px), 150px) rotate(calc(var(--turn) * 1deg)); }
+}
+@keyframes gone { to { visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) {
+  .breakout { display: none; }
+}
+
+/* Form fields */
+.field {
+  width: 100%;
+  padding: 0.75rem 0.875rem;
+  background: #f6f5f2;
+  border: 1.5px solid var(--input);
+  border-radius: var(--radius);
+  font: inherit;
+  color: var(--foreground);
+}
+.field:focus-visible { outline-offset: 0; }
