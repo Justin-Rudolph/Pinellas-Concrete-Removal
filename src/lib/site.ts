@@ -4,10 +4,10 @@ export const site = {
   phone: "727-200-1486",
   email: "Ricegarryp@gmail.com",
   // Contact form delivery. Get a free key at web3forms.com using the email above; the key is public by design.
-  web3formsKey: "",
+  web3formsKey: "75f33aaf-48d5-4019-bc0e-83d93fc0e26d",
   facebook: "https://www.facebook.com/pinellasconcreteremoval",
   contacts: [
-    { name: "Garry", phone: "727-656-7841", email: "Ricegarryp@gmail.com" },
+    { name: "Garry", email: "Ricegarryp@gmail.com" },
   ],
   cities: [
     "Clearwater",

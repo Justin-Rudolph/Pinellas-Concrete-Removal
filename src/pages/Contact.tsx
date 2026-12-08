@@ -19,8 +19,9 @@ export default function Contact() {
         body: JSON.stringify({
           ...data,
           access_key: site.web3formsKey,
-          from_name: "pinellasconcreteremoval.com",
-          subject: data.subject ? `Website: ${data.subject}` : `Website message from ${data.name}`,
+          from_name: "Pinellas Concrete Removal Website",
+          // e.g. "New website inquiry from Jane Smith: Driveway removal"
+          subject: `New website inquiry from ${data.name}${data.subject ? `: ${data.subject}` : ""}`,
         }),
       });
       const json = await res.json();
@@ -40,12 +41,6 @@ export default function Contact() {
       <section className="mx-auto grid max-w-6xl gap-14 px-5 pt-10 pb-20 md:grid-cols-[1fr_1.2fr] md:pt-16 md:pb-28">
         <div>
           <h1 className="text-[clamp(3.25rem,8vw,6rem)] font-black">Contact</h1>
-          <a
-            href={tel(site.phone)}
-            className="mt-6 block w-fit font-display text-5xl font-extrabold decoration-mark decoration-[5px] underline-offset-8 hover:underline"
-          >
-            {site.phone}
-          </a>
 
           <ul className="mt-10 divide-y divide-border border-y border-border">
             {site.contacts.map((c) => (
@@ -54,7 +49,7 @@ export default function Contact() {
                 {c.email && (
                   <a className="block break-all hover:underline" href={`mailto:${c.email}`}>{c.email}</a>
                 )}
-                <a className="block hover:underline" href={tel(c.phone)}>{c.phone}</a>
+                <a className="block hover:underline" href={tel(site.phone)}>{site.phone}</a>
               </li>
             ))}
           </ul>
