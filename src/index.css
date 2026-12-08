@@ -13,8 +13,7 @@
   --color-slab: #e9e8e4;
   --color-asphalt: #1e2225;
   --color-rebar: #5f6468;
-  --color-mark: #ff5a14; /* marking paint: cut lines and the call button only */
-  --color-mark-ink: #c23d00; /* AA-contrast orange for text on light backgrounds */
+  --color-mark: #e4a010; /* logo gold: cut lines and the call button only */
 
   /* shadcn tokens mapped to the palette */
   --background: #d5d4cf;
@@ -25,7 +24,7 @@
   --muted-foreground: #5f6468;
   --border: rgba(30, 34, 37, 0.22);
   --input: rgba(30, 34, 37, 0.35);
-  --ring: #ff5a14;
+  --ring: #e4a010;
   --radius: 0.25rem;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -56,7 +55,7 @@
     letter-spacing: 0.005em;
   }
   :focus-visible {
-    outline: 3px solid var(--color-mark);
+    outline: 3px solid var(--color-asphalt); /* gold is too faint on the light concrete */
     outline-offset: 3px;
   }
   @media (prefers-reduced-motion: reduce) {

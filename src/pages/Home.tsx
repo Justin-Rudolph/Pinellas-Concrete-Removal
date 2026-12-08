@@ -1,7 +1,7 @@
-import type { CSSProperties } from "react";
-import { services, site, tel } from "@/lib/site";
+import { useState, type CSSProperties } from "react";
+import { services, site } from "@/lib/site";
 
-// Break-out slab, in a 100x125 box matching the photo's 4:5 frame. The pieces share
+// Break-out slab, drawn in a 100x125 box and stretched over the photo. The pieces share
 // corners so they tile the photo exactly; the cracks run along their edges from the impact point.
 const slabPieces = [
   { points: "0,0 55,0 51,22 42,47.5 20,55 0,68.75", order: 2, dx: -8, turn: -10 },
@@ -23,6 +23,7 @@ const cracks = [
 ];
 
 export default function Home() {
+  const [mapLoaded, setMapLoaded] = useState(false);
   return (
     <>
       <title>Concrete Removal & Demolition in Pinellas County, FL | Pinellas Concrete Removal</title>
@@ -32,31 +33,25 @@ export default function Home() {
       />
 
       {/* Hero: lettered like the door of a work truck */}
-      <section className="mx-auto grid max-w-6xl gap-10 px-5 pt-10 pb-16 md:grid-cols-[1.1fr_1fr] md:items-end md:pt-12 md:pb-14">
+      <section className="mx-auto grid max-w-6xl gap-6 px-5 pt-6 pb-16 md:gap-10 md:grid-cols-[1.1fr_1fr] md:items-center md:pt-12 md:pb-14">
         <div>
-          <h1 className="font-display text-[clamp(3.6rem,min(11vw,17svh),8.25rem)] font-black leading-[0.82] uppercase tracking-tight">
+          <h1 className="font-display text-[clamp(3.6rem,18vw,6rem)] md:text-[clamp(3.6rem,min(11vw,17svh),8.25rem)] font-black leading-[0.82] uppercase tracking-tight">
             Pinellas
             <br />
             Concrete
             <br />
             Removal
           </h1>
-          <p className="mt-7 max-w-md text-lg">
+          <p className="mt-5 max-w-md text-lg md:mt-7">
             Concrete demolition, removal and excavation across Pinellas County and the Tampa Bay area.
           </p>
-          <a
-            href={tel(site.phone)}
-            className="mt-7 block w-fit font-display text-[clamp(2.6rem,7vw,4.5rem)] font-extrabold leading-none tracking-tight decoration-mark decoration-[5px] underline-offset-8 hover:underline"
-          >
-            {site.phone}
-          </a>
         </div>
 
         <div className="relative overflow-hidden rounded">
           <img
             src="/images/equipment-trailer.jpg"
             alt="Skid steer and Case mini excavator loaded on a trailer next to a finished driveway tear-out"
-            className="aspect-[4/5] w-full object-cover object-[60%_center] md:aspect-auto md:h-[calc(100svh-11.5rem)] md:min-h-[24rem] md:max-h-[44rem]"
+            className="aspect-[3/2] w-full object-cover object-[60%_center] md:aspect-square"
             fetchPriority="high"
           />
           {/* Break-out: a slab covers the photo, cracks, and its pieces drop away */}
@@ -92,7 +87,7 @@ export default function Home() {
       {/* Services */}
       <section className="mx-auto grid max-w-6xl gap-10 px-5 py-16 md:grid-cols-[1fr_2fr] md:py-24">
         <div>
-          <h2 className="text-5xl md:sticky md:top-8">What we take out</h2>
+          <h2 className="text-5xl md:sticky md:top-28">What we take out</h2>
         </div>
         <ul className="divide-y divide-border border-y border-border">
           {services.map((s) => (
@@ -133,13 +128,20 @@ export default function Home() {
             ))}
           </ul>
         </div>
-        <iframe
-          title="Map of Pinellas County, Florida"
-          src="https://www.google.com/maps?q=Pinellas+County,+FL&z=10&output=embed"
-          className="h-80 w-full rounded border-0 grayscale-[0.6] md:h-full md:min-h-96"
-          loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
-        />
+        {/* Placeholder sits under the map until it finishes loading, then the map fades in over it */}
+        <div className="relative h-80 overflow-hidden rounded bg-slab md:h-full md:min-h-96">
+          <p className="absolute inset-0 grid place-items-center text-rebar" aria-hidden>
+            Loading map…
+          </p>
+          <iframe
+            title="Map of Pinellas County, Florida"
+            src="https://www.google.com/maps?q=Pinellas+County,+FL&z=10&output=embed"
+            className={`relative h-full w-full border-0 grayscale-[0.6] transition-opacity duration-500 motion-reduce:transition-none ${mapLoaded ? "opacity-100" : "opacity-0"}`}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            onLoad={() => setMapLoaded(true)}
+          />
+        </div>
       </section>
     </>
   );
